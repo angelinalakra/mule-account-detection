@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  fraudguard:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data
+      - ./predictions.db:/app/predictions.db
+    environment:
+      - FLASK_ENV=production
+    restart: unless-stopped
